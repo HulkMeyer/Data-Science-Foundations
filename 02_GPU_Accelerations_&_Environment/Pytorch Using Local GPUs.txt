@@ -1,0 +1,53 @@
+import torch
+print("PyTorch Version:", torch.__version__)
+print("CUDA available:", torch.cuda.is_available())
+!nvidia-smi
+print("Number of GPUs:", torch.cuda.device_count())
+for i in range(torch.cuda.device_count()):
+    print(f"GPU {i}: {torch.cuda.get_device_name(i)}")
+print("Number of GPUs:", torch.cuda.device_count())
+
+for i in range(torch.cuda.device_count()):
+    print(f"GPU {i}: {torch.cuda.get_device_name(i)}")
+# ----------------------------------------
+# ✅ GPU Performance Test (Matrix Multiply)
+# ----------------------------------------
+
+import time  # For performance timing
+
+# Select the GPU you want to test (0 or 1)
+gpu_id = 0
+device = torch.device(f'cuda:{gpu_id}')  # Create a device object pointing to the selected GPU
+
+# Print basic info about the selected GPU
+print("Using device:", device)
+print("GPU name:", torch.cuda.get_device_name(gpu_id))
+
+# Define the size of the square matrices (4096x4096 is a good GPU stress test)
+size = 4096
+
+# Create two random matrices directly on the selected GPU
+a = torch.randn(size, size, device=device)
+b = torch.randn(size, size, device=device)
+
+# Warm-up (helps avoid lazy initialization overhead in timing)
+_ = torch.matmul(a, b)
+
+# Start timing
+start = time.time()
+
+# Perform matrix multiplication on the GPU
+c = torch.matmul(a, b)
+
+# Wait for all CUDA operations to finish before stopping the timer
+torch.cuda.synchronize()
+
+# Stop timing
+end = time.time()
+
+# Report how long the operation took
+print(f"Matrix multiplication on GPU {gpu_id} took {end - start:.4f} seconds.")
+
+# save product matrix as a variable as well as its dimension
+result = torch.matmul(a,b)
+result_dim = result.shape

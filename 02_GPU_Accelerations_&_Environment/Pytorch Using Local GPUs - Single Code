@@ -1,0 +1,20 @@
+# Install Pytorch for just CPU
+#!pip install torch torchvision torchaudio
+
+# Install Pytorch with GPU CUDA 12.2
+!pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu122
+
+# Load Pytorch
+import torch
+
+# Check which version of Pytorch you are using
+print("PyTorch Version:", torch.__version__)
+
+# Pulls what GPUs are installed and multiple stats for them.
+!nvidia-smi
+
+# Check if a CUDA-capable GPU is available
+print("CUDA available:", torch.cuda.is_available())
+
+import sys
+print(sys.executable)

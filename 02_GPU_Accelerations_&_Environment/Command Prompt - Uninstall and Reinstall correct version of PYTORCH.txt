@@ -1,0 +1,348 @@
+Microsoft Windows [Version 10.0.26100.3915]
+(c) Microsoft Corporation. All rights reserved.
+
+(base) C:\Users\Colt Meyer>pip unistall torch torchvision torchaudio
+ERROR: unknown command "unistall" - maybe you meant "uninstall"
+
+(base) C:\Users\Colt Meyer>pip uninstall torch torchvision torchaudio
+Found existing installation: torch 2.7.0
+Uninstalling torch-2.7.0:
+  Would remove:
+    c:\users\colt meyer\anaconda3\lib\site-packages\functorch\*
+    c:\users\colt meyer\anaconda3\lib\site-packages\torch-2.7.0.dist-info\*
+    c:\users\colt meyer\anaconda3\lib\site-packages\torch\*
+    c:\users\colt meyer\anaconda3\lib\site-packages\torchgen\*
+    c:\users\colt meyer\anaconda3\scripts\torchfrtrace.exe
+    c:\users\colt meyer\anaconda3\scripts\torchrun.exe
+Proceed (Y/n)? y
+  Successfully uninstalled torch-2.7.0
+Found existing installation: torchvision 0.22.0
+Uninstalling torchvision-0.22.0:
+  Would remove:
+    c:\users\colt meyer\anaconda3\lib\site-packages\torchvision-0.22.0.dist-info\*
+    c:\users\colt meyer\anaconda3\lib\site-packages\torchvision\*
+Proceed (Y/n)? y
+  Successfully uninstalled torchvision-0.22.0
+Found existing installation: torchaudio 2.7.0
+Uninstalling torchaudio-2.7.0:
+  Would remove:
+    c:\users\colt meyer\anaconda3\lib\site-packages\torchaudio-2.7.0.dist-info\*
+    c:\users\colt meyer\anaconda3\lib\site-packages\torchaudio\*
+    c:\users\colt meyer\anaconda3\lib\site-packages\torio\*
+Proceed (Y/n)? y
+  Successfully uninstalled torchaudio-2.7.0
+
+(base) C:\Users\Colt Meyer>conda create -n torch311 python=3.11
+WARNING: A space was detected in your requested environment path:
+'C:\Users\Colt Meyer\anaconda3\envs\torch311'
+Spaces in paths can sometimes be problematic. To minimize issues,
+make sure you activate your environment before running any executables!
+
+Channels:
+ - defaults
+Platform: win-64
+Collecting package metadata (repodata.json): done
+Solving environment: done
+
+## Package Plan ##
+
+  environment location: C:\Users\Colt Meyer\anaconda3\envs\torch311
+
+  added / updated specs:
+    - python=3.11
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    pip-25.1                   |     pyhc872135_2         1.3 MB
+    python-3.11.11             |       h4607a30_0        18.7 MB
+    setuptools-78.1.1          |  py311haa95532_0         2.3 MB
+    tzdata-2025b               |       h04d1e81_0         116 KB
+    vc-14.42                   |       haa95532_5          11 KB
+    vs2015_runtime-14.42.34433 |       hbfb602d_5         1.2 MB
+    wheel-0.45.1               |  py311haa95532_0         182 KB
+    xz-5.6.4                   |       h4754444_1         280 KB
+    ------------------------------------------------------------
+                                           Total:        24.0 MB
+
+The following NEW packages will be INSTALLED:
+
+  bzip2              pkgs/main/win-64::bzip2-1.0.8-h2bbff1b_6
+  ca-certificates    pkgs/main/win-64::ca-certificates-2025.2.25-haa95532_0
+  libffi             pkgs/main/win-64::libffi-3.4.4-hd77b12b_1
+  openssl            pkgs/main/win-64::openssl-3.0.16-h3f729d1_0
+  pip                pkgs/main/noarch::pip-25.1-pyhc872135_2
+  python             pkgs/main/win-64::python-3.11.11-h4607a30_0
+  setuptools         pkgs/main/win-64::setuptools-78.1.1-py311haa95532_0
+  sqlite             pkgs/main/win-64::sqlite-3.45.3-h2bbff1b_0
+  tk                 pkgs/main/win-64::tk-8.6.14-h0416ee5_0
+  tzdata             pkgs/main/noarch::tzdata-2025b-h04d1e81_0
+  vc                 pkgs/main/win-64::vc-14.42-haa95532_5
+  vs2015_runtime     pkgs/main/win-64::vs2015_runtime-14.42.34433-hbfb602d_5
+  wheel              pkgs/main/win-64::wheel-0.45.1-py311haa95532_0
+  xz                 pkgs/main/win-64::xz-5.6.4-h4754444_1
+  zlib               pkgs/main/win-64::zlib-1.2.13-h8cc25b3_1
+
+
+Proceed ([y]/n)? y
+
+
+Downloading and Extracting Packages:
+
+Preparing transaction: done
+Verifying transaction: done
+Executing transaction: done
+#
+# To activate this environment, use
+#
+#     $ conda activate torch311
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+
+
+(base) C:\Users\Colt Meyer>conda activae torch311
+usage: conda-script.py [-h] [-v] [--no-plugins] [-V] COMMAND ...
+conda-script.py: error: argument COMMAND: invalid choice: 'activae' (choose from 'activate', 'clean', 'commands', 'compare', 'config', 'create', 'deactivate', 'env', 'export', 'info', 'init', 'install', 'list', 'notices', 'package', 'build', 'content-trust', 'convert', 'debug', 'develop', 'doctor', 'index', 'inspect', 'metapackage', 'render', 'repoquery', 'skeleton', 'repo', 'server', 'pack', 'token', 'remove', 'uninstall', 'rename', 'run', 'search', 'update', 'upgrade')
+
+(base) C:\Users\Colt Meyer>pip install torch==2.2.2 torchvision==0.17.2 torchaudio==2.2.2 --index-url https://download.pytorch.org/whl/cu121
+Looking in indexes: https://download.pytorch.org/whl/cu121
+Collecting torch==2.2.2
+  Downloading https://download.pytorch.org/whl/cu121/torch-2.2.2%2Bcu121-cp312-cp312-win_amd64.whl (2454.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 GB 55.8 MB/s eta 0:00:00
+Collecting torchvision==0.17.2
+  Downloading https://download.pytorch.org/whl/cu121/torchvision-0.17.2%2Bcu121-cp312-cp312-win_amd64.whl (5.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.7/5.7 MB 23.1 MB/s eta 0:00:00
+Collecting torchaudio==2.2.2
+  Downloading https://download.pytorch.org/whl/cu121/torchaudio-2.2.2%2Bcu121-cp312-cp312-win_amd64.whl (4.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 30.3 MB/s eta 0:00:00
+Requirement already satisfied: filelock in c:\users\colt meyer\anaconda3\lib\site-packages (from torch==2.2.2) (3.13.1)
+Requirement already satisfied: typing-extensions>=4.8.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from torch==2.2.2) (4.11.0)
+Requirement already satisfied: sympy in c:\users\colt meyer\anaconda3\lib\site-packages (from torch==2.2.2) (1.14.0)
+Requirement already satisfied: networkx in c:\users\colt meyer\anaconda3\lib\site-packages (from torch==2.2.2) (3.3)
+Requirement already satisfied: jinja2 in c:\users\colt meyer\anaconda3\lib\site-packages (from torch==2.2.2) (3.1.4)
+Requirement already satisfied: fsspec in c:\users\colt meyer\anaconda3\lib\site-packages (from torch==2.2.2) (2024.6.1)
+Requirement already satisfied: numpy in c:\users\colt meyer\anaconda3\lib\site-packages (from torchvision==0.17.2) (1.26.4)
+Requirement already satisfied: pillow!=8.3.*,>=5.3.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from torchvision==0.17.2) (10.4.0)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jinja2->torch==2.2.2) (2.1.3)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from sympy->torch==2.2.2) (1.3.0)
+Installing collected packages: torch, torchvision, torchaudio
+Successfully installed torch-2.2.2+cu121 torchaudio-2.2.2+cu121 torchvision-0.17.2+cu121
+
+(base) C:\Users\Colt Meyer>pip install notebook ipykernel
+Requirement already satisfied: notebook in c:\users\colt meyer\anaconda3\lib\site-packages (7.2.2)
+Requirement already satisfied: ipykernel in c:\users\colt meyer\anaconda3\lib\site-packages (6.28.0)
+Requirement already satisfied: jupyter-server<3,>=2.4.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from notebook) (2.14.1)
+Requirement already satisfied: jupyterlab-server<3,>=2.27.1 in c:\users\colt meyer\anaconda3\lib\site-packages (from notebook) (2.27.3)
+Requirement already satisfied: jupyterlab<4.3,>=4.2.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from notebook) (4.2.5)
+Requirement already satisfied: notebook-shim<0.3,>=0.2 in c:\users\colt meyer\anaconda3\lib\site-packages (from notebook) (0.2.3)
+Requirement already satisfied: tornado>=6.2.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from notebook) (6.4.1)
+Requirement already satisfied: comm>=0.1.1 in c:\users\colt meyer\anaconda3\lib\site-packages (from ipykernel) (0.2.1)
+Requirement already satisfied: debugpy>=1.6.5 in c:\users\colt meyer\anaconda3\lib\site-packages (from ipykernel) (1.6.7)
+Requirement already satisfied: ipython>=7.23.1 in c:\users\colt meyer\anaconda3\lib\site-packages (from ipykernel) (8.27.0)
+Requirement already satisfied: jupyter-client>=6.1.12 in c:\users\colt meyer\anaconda3\lib\site-packages (from ipykernel) (8.6.0)
+Requirement already satisfied: jupyter-core!=5.0.*,>=4.12 in c:\users\colt meyer\anaconda3\lib\site-packages (from ipykernel) (5.7.2)
+Requirement already satisfied: matplotlib-inline>=0.1 in c:\users\colt meyer\anaconda3\lib\site-packages (from ipykernel) (0.1.6)
+Requirement already satisfied: nest-asyncio in c:\users\colt meyer\anaconda3\lib\site-packages (from ipykernel) (1.6.0)
+Requirement already satisfied: packaging in c:\users\colt meyer\anaconda3\lib\site-packages (from ipykernel) (24.1)
+Requirement already satisfied: psutil in c:\users\colt meyer\anaconda3\lib\site-packages (from ipykernel) (5.9.0)
+Requirement already satisfied: pyzmq>=24 in c:\users\colt meyer\anaconda3\lib\site-packages (from ipykernel) (25.1.2)
+Requirement already satisfied: traitlets>=5.4.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from ipykernel) (5.14.3)
+Requirement already satisfied: decorator in c:\users\colt meyer\anaconda3\lib\site-packages (from ipython>=7.23.1->ipykernel) (5.1.1)
+Requirement already satisfied: jedi>=0.16 in c:\users\colt meyer\anaconda3\lib\site-packages (from ipython>=7.23.1->ipykernel) (0.19.1)
+Requirement already satisfied: prompt-toolkit<3.1.0,>=3.0.41 in c:\users\colt meyer\anaconda3\lib\site-packages (from ipython>=7.23.1->ipykernel) (3.0.43)
+Requirement already satisfied: pygments>=2.4.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from ipython>=7.23.1->ipykernel) (2.15.1)
+Requirement already satisfied: stack-data in c:\users\colt meyer\anaconda3\lib\site-packages (from ipython>=7.23.1->ipykernel) (0.2.0)
+Requirement already satisfied: colorama in c:\users\colt meyer\anaconda3\lib\site-packages (from ipython>=7.23.1->ipykernel) (0.4.6)
+Requirement already satisfied: python-dateutil>=2.8.2 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-client>=6.1.12->ipykernel) (2.9.0.post0)
+Requirement already satisfied: platformdirs>=2.5 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-core!=5.0.*,>=4.12->ipykernel) (3.10.0)
+Requirement already satisfied: pywin32>=300 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-core!=5.0.*,>=4.12->ipykernel) (305.1)
+Requirement already satisfied: anyio>=3.1.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-server<3,>=2.4.0->notebook) (4.2.0)
+Requirement already satisfied: argon2-cffi>=21.1 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-server<3,>=2.4.0->notebook) (21.3.0)
+Requirement already satisfied: jinja2>=3.0.3 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-server<3,>=2.4.0->notebook) (3.1.4)
+Requirement already satisfied: jupyter-events>=0.9.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-server<3,>=2.4.0->notebook) (0.10.0)
+Requirement already satisfied: jupyter-server-terminals>=0.4.4 in c:\users\colt meyer\anaconda3\lib\site-packages (fromjupyter-server<3,>=2.4.0->notebook) (0.4.4)
+Requirement already satisfied: nbconvert>=6.4.4 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-server<3,>=2.4.0->notebook) (7.16.4)
+Requirement already satisfied: nbformat>=5.3.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-server<3,>=2.4.0->notebook) (5.10.4)
+Requirement already satisfied: overrides>=5.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-server<3,>=2.4.0->notebook) (7.4.0)
+Requirement already satisfied: prometheus-client>=0.9 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-server<3,>=2.4.0->notebook) (0.14.1)
+Requirement already satisfied: pywinpty>=2.0.1 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-server<3,>=2.4.0->notebook) (2.0.10)
+Requirement already satisfied: send2trash>=1.8.2 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-server<3,>=2.4.0->notebook) (1.8.2)
+Requirement already satisfied: terminado>=0.8.3 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-server<3,>=2.4.0->notebook) (0.17.1)
+Requirement already satisfied: websocket-client>=1.7 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-server<3,>=2.4.0->notebook) (1.8.0)
+Requirement already satisfied: async-lru>=1.0.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyterlab<4.3,>=4.2.0->notebook) (2.0.4)
+Requirement already satisfied: httpx>=0.25.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyterlab<4.3,>=4.2.0->notebook) (0.27.0)
+Requirement already satisfied: jupyter-lsp>=2.0.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyterlab<4.3,>=4.2.0->notebook) (2.2.0)
+Requirement already satisfied: setuptools>=40.1.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyterlab<4.3,>=4.2.0->notebook) (75.1.0)
+Requirement already satisfied: babel>=2.10 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyterlab-server<3,>=2.27.1->notebook) (2.11.0)
+Requirement already satisfied: json5>=0.9.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyterlab-server<3,>=2.27.1->notebook) (0.9.6)
+Requirement already satisfied: jsonschema>=4.18.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyterlab-server<3,>=2.27.1->notebook) (4.23.0)
+Requirement already satisfied: requests>=2.31 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyterlab-server<3,>=2.27.1->notebook) (2.32.3)
+Requirement already satisfied: idna>=2.8 in c:\users\colt meyer\anaconda3\lib\site-packages (from anyio>=3.1.0->jupyter-server<3,>=2.4.0->notebook) (3.7)
+Requirement already satisfied: sniffio>=1.1 in c:\users\colt meyer\anaconda3\lib\site-packages (from anyio>=3.1.0->jupyter-server<3,>=2.4.0->notebook) (1.3.0)
+Requirement already satisfied: argon2-cffi-bindings in c:\users\colt meyer\anaconda3\lib\site-packages (from argon2-cffi>=21.1->jupyter-server<3,>=2.4.0->notebook) (21.2.0)
+Requirement already satisfied: pytz>=2015.7 in c:\users\colt meyer\anaconda3\lib\site-packages (from babel>=2.10->jupyterlab-server<3,>=2.27.1->notebook) (2024.1)
+Requirement already satisfied: certifi in c:\users\colt meyer\anaconda3\lib\site-packages (from httpx>=0.25.0->jupyterlab<4.3,>=4.2.0->notebook) (2025.4.26)
+Requirement already satisfied: httpcore==1.* in c:\users\colt meyer\anaconda3\lib\site-packages (from httpx>=0.25.0->jupyterlab<4.3,>=4.2.0->notebook) (1.0.2)
+Requirement already satisfied: h11<0.15,>=0.13 in c:\users\colt meyer\anaconda3\lib\site-packages (from httpcore==1.*->httpx>=0.25.0->jupyterlab<4.3,>=4.2.0->notebook) (0.14.0)
+Requirement already satisfied: parso<0.9.0,>=0.8.3 in c:\users\colt meyer\anaconda3\lib\site-packages (from jedi>=0.16->ipython>=7.23.1->ipykernel) (0.8.3)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jinja2>=3.0.3->jupyter-server<3,>=2.4.0->notebook) (2.1.3)
+Requirement already satisfied: attrs>=22.2.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from jsonschema>=4.18.0->jupyterlab-server<3,>=2.27.1->notebook) (23.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in c:\users\colt meyer\anaconda3\lib\site-packages (from jsonschema>=4.18.0->jupyterlab-server<3,>=2.27.1->notebook) (2023.7.1)
+Requirement already satisfied: referencing>=0.28.4 in c:\users\colt meyer\anaconda3\lib\site-packages (from jsonschema>=4.18.0->jupyterlab-server<3,>=2.27.1->notebook) (0.30.2)
+Requirement already satisfied: rpds-py>=0.7.1 in c:\users\colt meyer\anaconda3\lib\site-packages (from jsonschema>=4.18.0->jupyterlab-server<3,>=2.27.1->notebook) (0.10.6)
+Requirement already satisfied: python-json-logger>=2.0.4 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-events>=0.9.0->jupyter-server<3,>=2.4.0->notebook) (2.0.7)
+Requirement already satisfied: pyyaml>=5.3 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-events>=0.9.0->jupyter-server<3,>=2.4.0->notebook) (6.0.1)
+Requirement already satisfied: rfc3339-validator in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-events>=0.9.0->jupyter-server<3,>=2.4.0->notebook) (0.1.4)
+Requirement already satisfied: rfc3986-validator>=0.1.1 in c:\users\colt meyer\anaconda3\lib\site-packages (from jupyter-events>=0.9.0->jupyter-server<3,>=2.4.0->notebook) (0.1.1)
+Requirement already satisfied: beautifulsoup4 in c:\users\colt meyer\anaconda3\lib\site-packages (from nbconvert>=6.4.4->jupyter-server<3,>=2.4.0->notebook) (4.12.3)
+Requirement already satisfied: bleach!=5.0.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from nbconvert>=6.4.4->jupyter-server<3,>=2.4.0->notebook) (4.1.0)
+Requirement already satisfied: defusedxml in c:\users\colt meyer\anaconda3\lib\site-packages (from nbconvert>=6.4.4->jupyter-server<3,>=2.4.0->notebook) (0.7.1)
+Requirement already satisfied: jupyterlab-pygments in c:\users\colt meyer\anaconda3\lib\site-packages (from nbconvert>=6.4.4->jupyter-server<3,>=2.4.0->notebook) (0.1.2)
+Requirement already satisfied: mistune<4,>=2.0.3 in c:\users\colt meyer\anaconda3\lib\site-packages (from nbconvert>=6.4.4->jupyter-server<3,>=2.4.0->notebook) (2.0.4)
+Requirement already satisfied: nbclient>=0.5.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from nbconvert>=6.4.4->jupyter-server<3,>=2.4.0->notebook) (0.8.0)
+Requirement already satisfied: pandocfilters>=1.4.1 in c:\users\colt meyer\anaconda3\lib\site-packages (from nbconvert>=6.4.4->jupyter-server<3,>=2.4.0->notebook) (1.5.0)
+Requirement already satisfied: tinycss2 in c:\users\colt meyer\anaconda3\lib\site-packages (from nbconvert>=6.4.4->jupyter-server<3,>=2.4.0->notebook) (1.2.1)
+Requirement already satisfied: fastjsonschema>=2.15 in c:\users\colt meyer\anaconda3\lib\site-packages (from nbformat>=5.3.0->jupyter-server<3,>=2.4.0->notebook) (2.16.2)
+Requirement already satisfied: wcwidth in c:\users\colt meyer\anaconda3\lib\site-packages (from prompt-toolkit<3.1.0,>=3.0.41->ipython>=7.23.1->ipykernel) (0.2.5)
+Requirement already satisfied: six>=1.5 in c:\users\colt meyer\anaconda3\lib\site-packages (from python-dateutil>=2.8.2->jupyter-client>=6.1.12->ipykernel) (1.16.0)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\colt meyer\anaconda3\lib\site-packages (from requests>=2.31->jupyterlab-server<3,>=2.27.1->notebook) (3.3.2)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\colt meyer\anaconda3\lib\site-packages (from requests>=2.31->jupyterlab-server<3,>=2.27.1->notebook) (2.2.3)
+Requirement already satisfied: executing in c:\users\colt meyer\anaconda3\lib\site-packages (from stack-data->ipython>=7.23.1->ipykernel) (0.8.3)
+Requirement already satisfied: asttokens in c:\users\colt meyer\anaconda3\lib\site-packages (from stack-data->ipython>=7.23.1->ipykernel) (2.0.5)
+Requirement already satisfied: pure-eval in c:\users\colt meyer\anaconda3\lib\site-packages (from stack-data->ipython>=7.23.1->ipykernel) (0.2.2)
+Requirement already satisfied: webencodings in c:\users\colt meyer\anaconda3\lib\site-packages (from bleach!=5.0.0->nbconvert>=6.4.4->jupyter-server<3,>=2.4.0->notebook) (0.5.1)
+Collecting fqdn (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.9.0->jupyter-server<3,>=2.4.0->notebook)
+  Downloading fqdn-1.5.1-py3-none-any.whl.metadata (1.4 kB)
+Collecting isoduration (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.9.0->jupyter-server<3,>=2.4.0->notebook)
+  Downloading isoduration-20.11.0-py3-none-any.whl.metadata (5.7 kB)
+Requirement already satisfied: jsonpointer>1.13 in c:\users\colt meyer\anaconda3\lib\site-packages (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.9.0->jupyter-server<3,>=2.4.0->notebook) (2.1)
+Collecting uri-template (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.9.0->jupyter-server<3,>=2.4.0->notebook)
+  Downloading uri_template-1.3.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting webcolors>=24.6.0 (from jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.9.0->jupyter-server<3,>=2.4.0->notebook)
+  Downloading webcolors-24.11.1-py3-none-any.whl.metadata (2.2 kB)
+Requirement already satisfied: cffi>=1.0.1 in c:\users\colt meyer\anaconda3\lib\site-packages (from argon2-cffi-bindings->argon2-cffi>=21.1->jupyter-server<3,>=2.4.0->notebook) (1.17.1)
+Requirement already satisfied: soupsieve>1.2 in c:\users\colt meyer\anaconda3\lib\site-packages (from beautifulsoup4->nbconvert>=6.4.4->jupyter-server<3,>=2.4.0->notebook) (2.5)
+Requirement already satisfied: pycparser in c:\users\colt meyer\anaconda3\lib\site-packages (from cffi>=1.0.1->argon2-cffi-bindings->argon2-cffi>=21.1->jupyter-server<3,>=2.4.0->notebook) (2.21)
+Requirement already satisfied: arrow>=0.15.0 in c:\users\colt meyer\anaconda3\lib\site-packages (from isoduration->jsonschema[format-nongpl]>=4.18.0->jupyter-events>=0.9.0->jupyter-server<3,>=2.4.0->notebook) (1.2.3)
+Downloading webcolors-24.11.1-py3-none-any.whl (14 kB)
+Downloading fqdn-1.5.1-py3-none-any.whl (9.1 kB)
+Downloading isoduration-20.11.0-py3-none-any.whl (11 kB)
+Downloading uri_template-1.3.0-py3-none-any.whl (11 kB)
+Installing collected packages: webcolors, uri-template, fqdn, isoduration
+Successfully installed fqdn-1.5.1 isoduration-20.11.0 uri-template-1.3.0 webcolors-24.11.1
+
+(base) C:\Users\Colt Meyer>python -m ipykernel install --user --name=torch311 --dispaly==name "Python 3.11 (torch)"
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+usage: ipython-kernel-install [-h] [--user] [--name NAME] [--display-name DISPLAY_NAME] [--profile PROFILE]
+                              [--prefix PREFIX] [--sys-prefix] [--env ENV VALUE]
+ipython-kernel-install: error: unrecognized arguments: --dispaly==name Python 3.11 (torch)
+
+(base) C:\Users\Colt Meyer>jupyter notebook
+[I 2025-05-06 14:12:38.748 ServerApp] Extension package aext_assistant took 1.2124s to import
+[I 2025-05-06 14:12:38.764 ServerApp] ****************** ENVIRONMENT [Panels] Environment.PRODUCTION ******************
+[I 2025-05-06 14:12:38.764 ServerApp] ****************** ENVIRONMENT [Panels] Environment.PRODUCTION ******************
+[I 2025-05-06 14:12:38.892 ServerApp] --> Alembic Config: {'db_conn_url': 'sqlite:///C:\\Users\\Colt Meyer\\anaconda_projects\\db\\project_filebrowser.db', 'db_path': 'C:\\Users\\Colt Meyer\\anaconda_projects\\db\\project_filebrowser.db'}
+[I 2025-05-06 14:12:38.892 ServerApp] Default dir: C:\Users\Colt Meyer. Running chdir...
+[I 2025-05-06 14:12:38.892 ServerApp] Checking for database file @ C:\Users\Colt Meyer\anaconda_projects\db\project_filebrowser.db
+[I 2025-05-06 14:12:38.892 ServerApp] Database file already exists
+[I 2025-05-06 14:12:38.908 ServerApp] Migrations executed
+[I 2025-05-06 14:12:38.908 ServerApp] Checking project configuration: C:\Users\Colt Meyer. Running chdir...
+[I 2025-05-06 14:12:39.114 ServerApp] Extension package aext_toolbox took 0.3467s to import
+[W 2025-05-06 14:12:39.130 ServerApp] A `_jupyter_server_extension_points` function was not found in jupyter_lsp. Instead, a `_jupyter_server_extension_paths` function was found and will be used for now. This function name will be deprecated in future releases of Jupyter Server.
+[W 2025-05-06 14:12:39.226 ServerApp] A `_jupyter_server_extension_points` function was not found in notebook_shim. Instead, a `_jupyter_server_extension_paths` function was found and will be used for now. This function name will be deprecated in future releases of Jupyter Server.
+[I 2025-05-06 14:12:40.022 ServerApp] Extension package panel.io.jupyter_server_extension took 0.7963s to import
+[I 2025-05-06 14:12:40.022 ServerApp] aext_assistant | extension was successfully linked.
+[I 2025-05-06 14:12:40.022 ServerApp] aext_core | extension was successfully linked.
+[I 2025-05-06 14:12:40.022 ServerApp] aext_panels | extension was successfully linked.
+[I 2025-05-06 14:12:40.022 ServerApp] aext_share_notebook | extension was successfully linked.
+[I 2025-05-06 14:12:40.022 ServerApp] aext_toolbox | extension was successfully linked.
+[I 2025-05-06 14:12:40.022 ServerApp] jupyter_lsp | extension was successfully linked.
+[I 2025-05-06 14:12:40.038 ServerApp] jupyter_server_terminals | extension was successfully linked.
+[I 2025-05-06 14:12:40.038 ServerApp] jupyterlab | extension was successfully linked.
+[I 2025-05-06 14:12:40.038 ServerApp] notebook | extension was successfully linked.
+[I 2025-05-06 14:12:40.259 ServerApp] notebook_shim | extension was successfully linked.
+[I 2025-05-06 14:12:40.259 ServerApp] panel.io.jupyter_server_extension | extension was successfully linked.
+[I 2025-05-06 14:12:41.830 ServerApp] nb_conda_kernels | enabled, 1 kernels found.
+[I 2025-05-06 14:12:41.847 ServerApp] notebook_shim | extension was successfully loaded.
+[I 2025-05-06 14:12:41.847 ServerApp] Registered aext_assistant server extension
+[I 2025-05-06 14:12:41.847 ServerApp] aext_assistant | extension was successfully loaded.
+[I 2025-05-06 14:12:41.847 ServerApp] Registered aext_core server extension
+[I 2025-05-06 14:12:41.847 ServerApp] aext_core | extension was successfully loaded.
+[I 2025-05-06 14:12:41.847 ServerApp] Registered aext_panels server extension
+[I 2025-05-06 14:12:41.847 ServerApp] aext_panels | extension was successfully loaded.
+[I 2025-05-06 14:12:41.847 ServerApp] Registered aext_share_notebook_server server extension
+[I 2025-05-06 14:12:41.847 ServerApp] aext_share_notebook | extension was successfully loaded.
+[I 2025-05-06 14:12:41.847 ServerApp] Registered aext_project_filebrowser_server extension
+[I 2025-05-06 14:12:41.847 ServerApp] Registered aext_toolbox extension
+[I 2025-05-06 14:12:41.847 ServerApp] aext_toolbox | extension was successfully loaded.
+[I 2025-05-06 14:12:41.862 ServerApp] jupyter_lsp | extension was successfully loaded.
+[I 2025-05-06 14:12:41.862 ServerApp] jupyter_server_terminals | extension was successfully loaded.
+[I 2025-05-06 14:12:41.862 LabApp] JupyterLab extension loaded from C:\Users\Colt Meyer\anaconda3\Lib\site-packages\jupyterlab
+[I 2025-05-06 14:12:41.862 LabApp] JupyterLab application directory is C:\Users\Colt Meyer\anaconda3\share\jupyter\lab
+[I 2025-05-06 14:12:41.862 LabApp] Extension Manager is 'pypi'.
+[I 2025-05-06 14:12:42.052 ServerApp] jupyterlab | extension was successfully loaded.
+[I 2025-05-06 14:12:42.052 ServerApp] notebook | extension was successfully loaded.
+[I 2025-05-06 14:12:42.052 ServerApp] panel.io.jupyter_server_extension | extension was successfully loaded.
+[I 2025-05-06 14:12:42.052 ServerApp] The port 8888 is already in use, trying another port.
+[I 2025-05-06 14:12:42.052 ServerApp] Serving notebooks from local directory: C:\Users\Colt Meyer
+[I 2025-05-06 14:12:42.052 ServerApp] Jupyter Server 2.14.1 is running at:
+[I 2025-05-06 14:12:42.052 ServerApp] http://localhost:8889/tree?token=416373908095133cf15ace8bbfc837628ff8b89f7a70b829
+[I 2025-05-06 14:12:42.052 ServerApp]     http://127.0.0.1:8889/tree?token=416373908095133cf15ace8bbfc837628ff8b89f7a70b829
+[I 2025-05-06 14:12:42.052 ServerApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[C 2025-05-06 14:12:42.068 ServerApp]
+
+    To access the server, open this file in a browser:
+        file:///C:/Users/Colt%20Meyer/AppData/Roaming/jupyter/runtime/jpserver-24964-open.html
+    Or copy and paste one of these URLs:
+        http://localhost:8889/tree?token=416373908095133cf15ace8bbfc837628ff8b89f7a70b829
+        http://127.0.0.1:8889/tree?token=416373908095133cf15ace8bbfc837628ff8b89f7a70b829
+[I 2025-05-06 14:12:42.189 ServerApp] Skipped non-installed server(s): bash-language-server, dockerfile-language-server-nodejs, javascript-typescript-langserver, jedi-language-server, julia-language-server, pyright, python-language-server,r-languageserver, sql-language-server, texlab, typescript-language-server, unified-language-server, vscode-css-languageserver-bin, vscode-html-languageserver-bin, vscode-json-languageserver-bin, yaml-language-server
+[W 2025-05-06 14:12:45.291 ServerApp] 404 GET /aext_profile_manager_server/account_details?1746558765280 (c0169cac7d774fca9a48f3e1a2c10611@::1) 17.71ms referer=http://localhost:8889/tree
+[I 2025-05-06 14:12:46.722 ServerApp] Creating new notebook in
+[I 2025-05-06 14:13:19.932 ServerApp] Creating new notebook in
+[W 2025-05-06 14:13:21.748 ServerApp] 404 GET /aext_profile_manager_server/account_details?1746558801748 (c0169cac7d774fca9a48f3e1a2c10611@::1) 0.00ms referer=http://localhost:8889/notebooks/Untitled2.ipynb
+[I 2025-05-06 14:13:35.263 ServerApp] Kernel started: 45f2fe10-5575-4fc9-901a-ca896e52c4b3
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[I 2025-05-06 14:13:36.285 ServerApp] Connecting to kernel 45f2fe10-5575-4fc9-901a-ca896e52c4b3.
+[I 2025-05-06 14:13:36.292 ServerApp] Connecting to kernel 45f2fe10-5575-4fc9-901a-ca896e52c4b3.
+[I 2025-05-06 14:13:36.299 ServerApp] Connecting to kernel 45f2fe10-5575-4fc9-901a-ca896e52c4b3.
+[W 2025-05-06 14:13:36.332 ServerApp] Got events for closed stream <zmq.eventloop.zmqstream.ZMQStream object at 0x0000020104264BC0>
+[W 2025-05-06 14:13:36.333 ServerApp] Got events for closed stream <zmq.eventloop.zmqstream.ZMQStream object at 0x000002010428C920>
+[I 2025-05-06 14:13:56.875 ServerApp] Connecting to kernel 45f2fe10-5575-4fc9-901a-ca896e52c4b3.
+[W 2025-05-06 14:14:16.555 ServerApp] 404 GET /aext_profile_manager_server/account_details?1746558856568 (c0169cac7d774fca9a48f3e1a2c10611@::1) 0.00ms referer=http://localhost:8889/notebooks/Documents/Jupyter%20Notebook%20Files/Pytorch.ipynb
+[I 2025-05-06 14:14:16.691 ServerApp] Connecting to kernel 45f2fe10-5575-4fc9-901a-ca896e52c4b3.
+[I 2025-05-06 14:14:17.048 ServerApp] Kernel started: a82161ce-2357-421e-bec2-9ba2909d0b36
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[I 2025-05-06 14:14:18.206 ServerApp] Connecting to kernel a82161ce-2357-421e-bec2-9ba2909d0b36.
+[I 2025-05-06 14:15:23.297 ServerApp] Saving file at /Untitled2.ipynb
+[I 2025-05-06 14:17:23.345 ServerApp] Saving file at /Untitled2.ipynb
+[I 2025-05-06 14:19:23.400 ServerApp] Saving file at /Untitled2.ipynb
+[I 2025-05-06 14:20:33.022 ServerApp] Starting buffering for a82161ce-2357-421e-bec2-9ba2909d0b36:c90a90b2-e6f7-4fc8-95de-b6cc4dec269d
+[I 2025-05-06 14:20:43.224 ServerApp] Saving file at /Untitled2.ipynb
+[W 2025-05-06 14:21:12.791 ServerApp] 404 GET /api/contents/Pytorch%20Using%20Local%20GPUs?1746559272790 (c0169cac7d774fca9a48f3e1a2c10611@::1) 0.00ms referer=http://localhost:8889/notebooks/Untitled2.ipynb?
+[W 2025-05-06 14:21:12.791 ServerApp] 404 GET /api/contents/Pytorch%20Using%20Local%20GPUs?1746559272790 (::1): No suchfile or directory: Pytorch Using Local GPUs
+[I 2025-05-06 14:21:12.791 ServerApp] Uploading file to /Pytorch Using Local GPUs
+[I 2025-05-06 14:21:12.830 ServerApp] Starting buffering for 45f2fe10-5575-4fc9-901a-ca896e52c4b3:3239a504-b18b-4c97-a7ef-84c2efac7183
+[I 2025-05-06 14:21:15.616 ServerApp] Connecting to kernel 45f2fe10-5575-4fc9-901a-ca896e52c4b3.
+[I 2025-05-06 14:21:15.641 ServerApp] Connecting to kernel a82161ce-2357-421e-bec2-9ba2909d0b36.
+[W 2025-05-06 14:21:15.730 ServerApp] 404 GET /aext_profile_manager_server/account_details?1746559275702 (c0169cac7d774fca9a48f3e1a2c10611@::1) 0.00ms referer=http://localhost:8889/edit/Pytorch%20Using%20Local%20GPUs
+[I 2025-05-06 14:21:15.741 ServerApp] Starting buffering for a82161ce-2357-421e-bec2-9ba2909d0b36:dc206b44-c139-4f30-8cde-288aa18799f4
+[I 2025-05-06 14:21:15.745 ServerApp] Starting buffering for 45f2fe10-5575-4fc9-901a-ca896e52c4b3:c61cc4ee-3d48-4440-b6d0-e46e4394c7bb
+[W 2025-05-06 14:21:48.051 ServerApp] 404 GET /aext_profile_manager_server/account_details?1746559308055 (c0169cac7d774fca9a48f3e1a2c10611@::1) 0.00ms referer=http://localhost:8889/notebooks/Untitled2.ipynb?
+[I 2025-05-06 14:21:48.138 ServerApp] Connecting to kernel 45f2fe10-5575-4fc9-901a-ca896e52c4b3.
+[I 2025-05-06 14:21:48.162 ServerApp] Connecting to kernel a82161ce-2357-421e-bec2-9ba2909d0b36.
+[I 2025-05-06 14:21:48.315 ServerApp] Starting buffering for a82161ce-2357-421e-bec2-9ba2909d0b36:b422e5f0-9a20-4bab-817b-86f150fc16ab
+[I 2025-05-06 14:21:48.316 ServerApp] Starting buffering for 45f2fe10-5575-4fc9-901a-ca896e52c4b3:3bcefa43-52e1-47b0-84c9-19073c931062

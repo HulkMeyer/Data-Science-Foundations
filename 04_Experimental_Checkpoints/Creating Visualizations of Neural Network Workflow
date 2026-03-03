@@ -1,0 +1,12 @@
+# Visualize PyTorch Neural Network with a Single Function Call
+
+brew install graphviz
+pip install torchviz
+from torchviz import make_dot
+
+model = Net()
+y = model(X)
+
+make_dot(y.mean(), params=dict(model.named_parameters()))
+
+make_dot(y.mean(), params=dict(model.named_parameters()), show_attrs=True, show_saved=True)

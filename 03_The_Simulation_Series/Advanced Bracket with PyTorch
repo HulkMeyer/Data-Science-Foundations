@@ -1,0 +1,74 @@
+# ------------------------------------------------------------------
+# advanced_bracket_torch.py –– GPU-backed simulation + graph figure
+# Uses NetworkX for the bracket diagram; PyTorch handles RNG/strength.
+# ------------------------------------------------------------------
+
+import torch                       # PyTorch for GPU math
+import random                      # List shuffling
+import networkx as nx              # Graph representation
+import matplotlib.pyplot as plt    # Drawing the bracket
+
+# Select device (GPU if available)
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")  # ‼️
+
+# Generate 64 synthetic teams
+teams = [f"Country_{i+1}" for i in range(64)]          # Simple labels
+random.seed(42)                                        # Deterministic shuffle
+
+# Strength tensor (uniform random) on GPU/CPU device
+strength = torch.rand(64, device=device)               # Team rating values
+idx_of = {t: i for i, t in enumerate(teams)}           # Name → tensor index
+
+# ---------------------------
+# Decide winner of one match
+# ---------------------------
+def winner(t1, t2):
+    """Return winning team name using GPU probability draw."""
+    i1, i2 = idx_of[t1], idx_of[t2]                    # Indices
+    p1 = strength[i1] / (strength[i1] + strength[i2])  # Win prob for t1
+    rnd = torch.rand((), device=device).item()         # Draw random float
+    return t1 if rnd < p1 else t2                      # Determine winner
+
+# ---------------------------
+# Simulate while building DAG
+# ---------------------------
+def simulate():
+    """Return (NetworkX graph, champion)."""
+    G = nx.DiGraph()                                   # Empty directed graph
+    bracket = teams[:]                                 # Copy team list
+    random.shuffle(bracket)                            # Random initial seeds
+    while len(bracket) > 1:                            # Loop through rounds
+        nxt = []                                       # Winners advance here
+        for i in range(0, len(bracket), 2):            # Walk by pairs
+            a, b = bracket[i], bracket[i+1]            # Two teams
+            w = winner(a, b)                           # Decide winner
+            G.add_edge(a, w)                           # Edge loser→winner
+            G.add_edge(b, w)                           # Edge loser→winner
+            nxt.append(w)                              # Collect winner
+        bracket = nxt                                  # Promote winners
+    return G, bracket[0]                               # Return graph + champ
+
+# ---------------------------
+# Run and visualize bracket
+# ---------------------------
+if __name__ == "__main__":
+    graph, champ = simulate()                          # Play tournament
+    print("Champion:", champ)                          # Output champion
+
+    # Compute layout (Graphviz “dot” if available; else spring layout)
+    try:
+        pos = nx.nx_pydot.graphviz_layout(graph, prog="dot")  # Hierarchical
+    except Exception:
+        pos = nx.spring_layout(graph)                          # Fallback
+
+    # Draw diagram
+    plt.figure(figsize=(12, 18))                     # Large canvas
+    nx.draw(graph, pos,
+            with_labels=True,                        # Show labels on nodes
+            arrows=False,                            # Hide arrowheads
+            node_size=500,                           # Bubble size
+            font_size=8)                             # Text size
+    plt.title("64-Team Bracket – PyTorch-Powered Simulation")
+    plt.axis("off")                                  # No axes
+    plt.tight_layout()                               # Reduce padding
+    plt.show()                                       # Display

@@ -1,0 +1,68 @@
+# -----------------------------------------------------------------
+# monte_carlo_bracket.py –– run 1,000 brackets & compute win odds
+# -----------------------------------------------------------------
+
+import random                          # RNG facility
+import numpy as np                     # Numeric ops
+import pandas as pd                    # Results aggregation
+import matplotlib.pyplot as plt        # Plotting
+import seaborn as sns                  # Nice bar charts
+
+random.seed(42)                        # Reproducible runs
+np.random.seed(42)
+
+# ---------------------------------
+# Create synthetic team pool
+# ---------------------------------
+TEAMS = [f"Country_{i+1}" for i in range(64)]      # 64 team labels
+strength = {t: np.random.uniform(0, 1) for t in TEAMS}  # Power ratings
+
+# ---------------------------------
+# One match outcome by strength
+# ---------------------------------
+def game(t1, t2):
+    s1, s2 = strength[t1], strength[t2]            # Strength look-ups
+    p_t1 = s1 / (s1 + s2)                          # Win probability for team1
+    return t1 if random.random() < p_t1 else t2    # Random outcome
+
+# ---------------------------------
+# Simulate one full tournament
+# ---------------------------------
+def simulate_once():
+    bracket = TEAMS[:]                              # Shallow copy
+    random.shuffle(bracket)                         # Random seeding
+    while len(bracket) > 1:                         # 6 rounds: 64 → 1
+        winners = []                                # Collect winners
+        for i in range(0, len(bracket), 2):         # Step by two
+            winners.append(game(bracket[i], bracket[i+1]))  # Play match
+        bracket = winners                           # Promote winners
+    return bracket[0]                               # Final champion
+
+# ---------------------------------
+# Monte Carlo loop (1,000 sims)
+# ---------------------------------
+N_SIMS = 1000                                       # Number of trials
+champions = [simulate_once() for _ in range(N_SIMS)]  # Run sims
+
+# Count champion frequencies → DataFrame
+results = (pd.Series(champions)
+             .value_counts()
+             .rename_axis("Team")
+             .reset_index(name="Titles"))
+results["WinProb"] = results["Titles"] / N_SIMS     # Convert to probability
+results = results.sort_values("WinProb", ascending=False)  # Sort descending
+
+# Print table of top 10
+print(results.head(10))
+
+# ---------------------------------
+# Bar chart of top-10 favorites
+# ---------------------------------
+sns.set(style="whitegrid")                          # Chart style
+plt.figure(figsize=(10, 6))                         # Canvas size
+sns.barplot(x="WinProb", y="Team", data=results.head(10), palette="viridis")
+plt.title("Top-10 Most Likely Champions (Monte Carlo, 1,000 Sims)")
+plt.xlabel("Win Probability")                       # X-axis label
+plt.ylabel("Team")                                  # Y-axis label
+plt.tight_layout()                                  # Remove visual padding
+plt.show()                                          # Display chart

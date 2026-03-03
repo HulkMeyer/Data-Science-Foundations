@@ -1,0 +1,72 @@
+# monte_carlo_superbowl_prob.py
+# ---------------------------------------------------------------
+# Inference-only script: outputs P(Super Bowl Win) for each team
+# ---------------------------------------------------------------
+#
+# Requirements:
+#   pip install torch pandas scikit-learn
+#   CSV file "season_stats.csv" in same folder, columns:
+#       Team, <numeric feature 1>, …, <numeric feature N>, SuperBowlWin
+#
+# Example numeric columns: Wins, PointsFor, PointsAgainst, OffEfficiency, …
+# The label column SuperBowlWin must be 1 (champ) or 0 (non-champ)
+
+import torch
+import torch.nn as nn
+import pandas as pd
+from sklearn.preprocessing import StandardScaler
+
+# --------------------- 1.  CONFIG & DEVICE ----------------------
+CSV_FILE    = "season_stats.csv"           # ↔ put your data here
+NUM_PASSES  = 1000                         # Monte-Carlo samples
+DEVICE      = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+# --------------------- 2.  LOAD & PREP DATA ---------------------
+df = pd.read_csv(CSV_FILE)                             # Load CSV
+features = df.drop(columns=["Team", "SuperBowlWin"])   # Feature matrix
+labels   = df["SuperBowlWin"].values                   # Binary targets
+
+scaler = StandardScaler()                              # Normalise columns
+X = torch.tensor(scaler.fit_transform(features), dtype=torch.float32).to(DEVICE)
+y = torch.tensor(labels, dtype=torch.float32).to(DEVICE).view(-1, 1)
+
+# --------------------- 3.  SIMPLE NN MODEL ----------------------
+class SBModel(nn.Module):
+    def __init__(self, in_dim):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(in_dim, 32), nn.ReLU(), nn.Dropout(p=0.2),
+            nn.Linear(32, 16), nn.ReLU(), nn.Dropout(p=0.2),
+            nn.Linear(16, 1), nn.Sigmoid()
+        )
+    def forward(self, x): return self.net(x)
+
+model = SBModel(X.shape[1]).to(DEVICE)                 # Instantiate
+criterion = nn.BCELoss()                               # Binary-Xent loss
+opt = torch.optim.Adam(model.parameters(), lr=1e-3)    # Optimiser
+
+# --------------------- 4.  TRAIN (few epochs) -------------------
+EPOCHS = 100
+model.train()
+for epoch in range(EPOCHS):
+    opt.zero_grad()
+    pred = model(X)
+    loss = criterion(pred, y)
+    loss.backward()
+    opt.step()
+
+# --------------------- 5.  MONTE-CARLO DROPOUT ------------------
+model.train()                      # Keep dropout active for MC sampling
+
+# Tensor to accumulate probabilities (teams × passes)
+probs = torch.zeros((len(df), NUM_PASSES), device=DEVICE)
+
+with torch.no_grad():
+    for k in range(NUM_PASSES):            # Loop 1 000 forward passes
+        probs[:, k] = model(X).squeeze()   # Store stochastic output
+
+mean_prob = probs.mean(dim=1).cpu()        # Average along passes → P(win)
+
+# --------------------- 6.  OUTPUT ONLY PROBABILITIES ------------
+for team, p in zip(df["Team"], mean_prob):
+    print(f"{team}: {p.item():.3f}")

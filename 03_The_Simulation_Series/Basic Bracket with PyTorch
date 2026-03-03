@@ -1,0 +1,59 @@
+# -------------------------------------------------------------
+# basic_bracket_torch.py  –– 64-team single-elimination bracket
+# Runs on GPU if available via PyTorch.
+# -------------------------------------------------------------
+
+import torch                         # Core PyTorch
+import random                        # For shuffling team order
+
+# Choose device: GPU if present, else CPU
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")   # ‼️
+
+# -----------------------------
+# Create 64 synthetic “teams”
+# -----------------------------
+teams = [f"Country_{i+1}" for i in range(64)]        # Generate labels
+random.seed(42)                                      # Reproducible shuffles
+
+# Torch tensor of random strengths on chosen device
+strengths = torch.rand(64, device=device)            # 64 uniform[0,1) values
+team_to_idx = {t: i for i, t in enumerate(teams)}    # Map name → tensor index
+
+# --------------------------------
+# Helper: decide one game outcome
+# --------------------------------
+def play_game(team_a, team_b):
+    """Return winner using GPU-resident strength scores."""
+    idx_a = team_to_idx[team_a]                       # Look up index for A
+    idx_b = team_to_idx[team_b]                       # Look up index for B
+    s_a = strengths[idx_a]                           # Strength tensor A (on GPU)
+    s_b = strengths[idx_b]                           # Strength tensor B (on GPU)
+    prob_a = s_a / (s_a + s_b)                       # Win probability scalar
+    rand_val = torch.rand(1, device=device).item()   # Random float via GPU RNG
+    return team_a if rand_val < prob_a else team_b   # Return name of winner
+
+# --------------------------------
+# Run full bracket until champion
+# --------------------------------
+def run_bracket(teams_list):
+    """Simulate all rounds, printing winners."""
+    rnd = 1                                          # Round counter
+    current = teams_list[:]                          # Copy list
+    random.shuffle(current)                          # Random pairings
+    while len(current) > 1:                          # Continue until 1 team left
+        print(f"\n— Round {rnd} ({len(current)} teams) —")
+        next_round = []                              # Track round winners
+        for i in range(0, len(current), 2):          # Iterate in pairs
+            a, b = current[i], current[i+1]          # Two teams in match
+            w = play_game(a, b)                      # Decide winner
+            print(f"{a} vs {b}  →  {w}")             # Show result
+            next_round.append(w)                     # Advance winner
+        current = next_round                         # Prepare next round
+        rnd += 1                                     # Increment round number
+    print(f"\nChampion: {current[0]}")               # Declare champion
+
+# ---------------
+# Main execution
+# ---------------
+if __name__ == "__main__":
+    run_bracket(teams)                               # Launch simulation

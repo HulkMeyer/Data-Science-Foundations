@@ -1,0 +1,72 @@
+# -------------------------------------------------------------
+# advanced_bracket.py –– bracket simulation + NetworkX diagram
+# -------------------------------------------------------------
+
+import random                          # RNG utilities
+import numpy as np                     # Numeric operations
+import networkx as nx                  # Graph structure / drawing
+import matplotlib.pyplot as plt        # Plotting
+
+# -----------------------------
+# Build 64 synthetic country teams
+# -----------------------------
+teams = [f"Country_{i+1}" for i in range(64)]  # Simple labels
+random.seed(42)                                # Reproducible RNG
+np.random.seed(42)
+
+# Assign strength ratings
+strength = {t: np.random.uniform(0, 1) for t in teams}
+
+# -----------------------------
+# Helper: probabilistic winner
+# -----------------------------
+def winner(t1, t2):
+    """Return winner between two teams based on relative strength."""
+    s1, s2 = strength[t1], strength[t2]            # Look up strengths
+    p = s1 / (s1 + s2)                             # Win probability for t1
+    return t1 if random.random() < p else t2       # Choose winner stochastically
+
+# -----------------------------
+# Simulate bracket + capture edges
+# -----------------------------
+def simulate_bracket(team_list):
+    """Return a NetworkX DiGraph representing bracket edges."""
+    G = nx.DiGraph()                               # Directed graph object
+    current = team_list[:]                         # Copy list
+    random.shuffle(current)                        # Random first-round matchups
+    while len(current) > 1:                        # Continue until champ
+        next_round = []                            # Winners accumulate here
+        for i in range(0, len(current), 2):        # Iterate by pairs
+            a, b = current[i], current[i+1]        # Two combatants
+            w = winner(a, b)                       # Decide match
+            # Add nodes/edges: losers → winner edges
+            G.add_edge(a, w)                       # Edge from team a to winner
+            G.add_edge(b, w)                       # Edge from team b to winner
+            next_round.append(w)                   # Promote winner
+        current = next_round                       # Next bracket layer
+    return G, current[0]                           # Graph + champion
+
+# -----------------------------
+# Run & plot
+# -----------------------------
+if __name__ == "__main__":
+    G, champ = simulate_bracket(teams)             # Play tournament
+    print("Champion:", champ)                      # Show champ name
+
+    # Compute hierarchical layout via Graphviz (if installed)
+    try:
+        pos = nx.nx_pydot.graphviz_layout(G, prog="dot")  # Graphviz coordinates
+    except Exception:
+        pos = nx.spring_layout(G)                 # Fallback spring layout
+
+    # Draw graph
+    plt.figure(figsize=(12, 18))                  # Canvas size
+    nx.draw(G, pos,
+            with_labels=True,                     # Show team names
+            node_size=400,                        # Node bubble size
+            arrows=False,                         # Eliminate arrows for clarity
+            font_size=8)                          # Font size in nodes
+    plt.title("64-Team Bracket Diagram")          # Plot title
+    plt.axis("off")                               # Hide axes
+    plt.tight_layout()                            # Fit neatly
+    plt.show()                                    # Display figure

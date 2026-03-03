@@ -1,0 +1,52 @@
+# ------------------------------------------------------------
+# basic_bracket.py  –– single-elimination bracket, text output
+# ------------------------------------------------------------
+
+import random                      # For shuffling and random integers
+import numpy as np                 # For numeric operations
+
+# -----------------------------
+# Generate 64 synthetic “teams”
+# -----------------------------
+teams = [f"Country_{i+1}" for i in range(64)]   # Country_1 … Country_64
+random.seed(42)                 # Reproducible random choices
+np.random.seed(42)
+
+# Assign simple “strength” scores (higher is better)
+team_strength = {t: np.random.uniform(0, 1) for t in teams}
+
+# -----------------------------------
+# Function: simulate one head-to-head
+# -----------------------------------
+def play_game(team_a, team_b):
+    """Return the winner based on each team’s strength."""
+    strength_a = team_strength[team_a]              # Look up team A’s rating
+    strength_b = team_strength[team_b]              # Look up team B’s rating
+    prob_a = strength_a / (strength_a + strength_b) # Win probability for A
+    return team_a if random.random() < prob_a else team_b  # Probabilistic pick
+
+# -----------------------------------
+# Function: run the full tournament
+# -----------------------------------
+def run_bracket(team_list):
+    """Simulate a 64-team single-elimination bracket."""
+    round_num = 1                                   # Track which round we’re in
+    current = team_list[:]                          # Copy list so we can mutate
+    random.shuffle(current)                         # Randomize first-round pairs
+    while len(current) > 1:                         # Loop until champion
+        print(f"\n––– Round {round_num} ({len(current)} teams) –––")
+        next_round = []                             # Winners advance here
+        for i in range(0, len(current), 2):         # Step through pairs
+            a, b = current[i], current[i+1]         # Two teams in the match
+            winner = play_game(a, b)                # Play the game
+            print(f"{a} vs {b}  →  {winner}")       # Show result
+            next_round.append(winner)               # Advance winner
+        current = next_round                        # Prepare for next round
+        round_num += 1                              # Increment round counter
+    print(f"\nChampion: {current[0]}")              # Final winner
+
+# -----------------
+# Run the bracket!
+# -----------------
+if __name__ == "__main__":
+    run_bracket(teams)                              # Kick off simulation

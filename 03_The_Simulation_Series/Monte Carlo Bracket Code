@@ -1,0 +1,93 @@
+# ------------------------------------------------------------------
+# monte_carlo_bracket_torch.py –– 100k GPU simulations in parallel
+# Vectorized on the GPU with PyTorch tensors for speed.
+# ------------------------------------------------------------------
+
+import torch                         # Core tensor library
+import numpy as np                   # For DataFrame conversion
+import pandas as pd                  # Tabular summary
+import matplotlib.pyplot as plt      # Plotting
+import seaborn as sns                # Nice bar charts
+
+sns.set(style="whitegrid")           # Chart aesthetics
+
+# Pick device (GPU preferred)
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")  # ‼️
+
+# Parameters
+N_TEAMS = 64                         # Bracket size
+N_SIM   = 100_000                    # Monte Carlo trials (vectorized!)
+
+# ---------------------------
+# Build label & strength data
+# ---------------------------
+teams = [f"Country_{i+1}" for i in range(N_TEAMS)]    # Country_1 … Country_64
+strength = torch.rand(N_TEAMS, device=device)         # Team ratings tensor
+
+# Pre-compute pairwise win probs (64×64 matrix)
+s_col = strength.view(-1, 1)                          # Column vector
+s_row = strength.view(1, -1)                          # Row vector
+win_p = s_col / (s_col + s_row)                       # WinProb[i,j] for i vs j
+
+# ----------------------------------------------
+# Vectorized tournament simulation on the GPU
+# ----------------------------------------------
+def simulate_many_brackets(n_trials):
+    """
+    Run many brackets in batch using tensor operations.
+    Returns tensor of champions indices (len = n_trials).
+    """
+    # Initial seeds: shape (n_trials, 64) with team indices 0..63, shuffled per trial
+    seeds = torch.stack([
+        torch.randperm(N_TEAMS, device=device) for _ in range(n_trials)
+    ])                                                # (n_trials, 64)
+
+    remaining = seeds                                 # Teams still alive
+    while remaining.shape[1] > 1:                     # While >1 team left
+        # Partition into pairs (n_trials, num_pairs, 2)
+        pairs = remaining.view(n_trials, -1, 2)       # Reshape to 2-col blocks
+        a_idx = pairs[:, :, 0]                        # First team indices
+        b_idx = pairs[:, :, 1]                        # Second team indices
+
+        # Look up per-pair win probabilities (n_trials, num_pairs)
+        prob_a = win_p[a_idx, b_idx]                  # Matrix gather
+
+        # Generate random numbers for each match
+        rand = torch.rand_like(prob_a)                # Same shape random U(0,1)
+
+        # Boolean: True if team A wins
+        a_wins = rand < prob_a                        # Compare
+        winners = torch.where(a_wins, a_idx, b_idx)   # Select winning indices
+
+        remaining = winners.reshape(n_trials, -1)     # Flatten for next round
+
+    return remaining.squeeze(1)                       # (n_trials,) final champs
+
+# ---------------
+# Run simulations
+# ---------------
+champ_idx = simulate_many_brackets(N_SIM)             # GPU computations
+champ_np  = champ_idx.cpu().numpy()                   # Move to CPU for pandas
+
+# Count champion frequencies
+counts = np.bincount(champ_np, minlength=N_TEAMS)     # Titles per index
+prob   = counts / N_SIM                               # Convert to probs
+df     = pd.DataFrame({
+    "Team": teams,
+    "Titles": counts,
+    "WinProb": prob
+}).sort_values("WinProb", ascending=False)            # Sort best→worst
+
+# -----------------
+# Plot top-10 teams
+# -----------------
+plt.figure(figsize=(10, 6))                           # Canvas size
+sns.barplot(x="WinProb", y="Team", data=df.head(10), palette="viridis")
+plt.title("Top-10 Championship Probabilities (100k GPU Sims)")
+plt.xlabel("Probability")
+plt.ylabel("Team")
+plt.tight_layout()
+plt.show()
+
+# Print summary table
+print(df.head(10))
